@@ -54,11 +54,12 @@ data Files = Files { fCurr :: String
                    , fMax :: String
                    }
            | NoFiles
+           deriving Show
 
 brightFiles :: BrightOpts -> IO Files
 brightFiles opts = do
   is_curr <- fileExist $ fCurr files
-  is_max  <- fileExist $ fCurr files
+  is_max  <- fileExist $ fMax files
   return (if is_curr && is_max then files else NoFiles)
   where prefix = sysDir </> subDir opts
         files = Files { fCurr = prefix </> currBright opts
