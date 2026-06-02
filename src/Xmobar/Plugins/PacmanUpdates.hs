@@ -25,7 +25,9 @@ available (provided the name of the kernel package), and whether the running ker
 than the installed one.
 -}
 module Xmobar.Plugins.PacmanUpdates (
+#if __GLASGOW_HASKELL__ >= 908
     {-# DEPRECATED "This ctor is DEPRECATED; please use `PacmanUpdates` type and `PacmanUpdatesK`, `PacmanUpdatesPredicateK` and `PacmanUpdatesNoK` constructors instead." #-}
+#endif
     pattern PacmanUpdates
   , PacmanUpdates ()
   , PacmanUpdatesKernelCheck (..)
