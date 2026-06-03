@@ -1,0 +1,69 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: GHC ${{ matrix.ghc }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ghc:
+          - '9.12'
+          - '9.10'
+          - '9.8'
+          - '9.6'
+          - '9.4'
+          - '9.2'
+          - '9.0'
+          - '8.10'
+          - '8.8'
+          - '8.6'
+          - '8.4'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            xorg-dev libxrandr-dev libpango1.0-dev \
+            libasound2-dev libxpm-dev libmpd-dev
+
+      - name: Set up GHC ${{ matrix.ghc }}
+        uses: haskell-actions/setup@v2
+        id: setup
+        with:
+          ghc-version: ${{ matrix.ghc }}
+          cabal-version: 'latest'
+
+      - name: Generate freeze file
+        run: cabal freeze --enable-tests -fall_extensions
+
+      - name: Restore cabal cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ steps.setup.outputs.cabal-store }}
+            dist-newstyle
+          key: ${{ runner.os }}-ghc-${{ matrix.ghc }}-${{ hashFiles('cabal.project.freeze') }}
+          restore-keys: ${{ runner.os }}-ghc-${{ matrix.ghc }}-
+
+      - name: Build dependencies
+        run: cabal build all --only-dependencies --enable-tests -fall_extensions
+
+      - name: Build
+        run: cabal build all --enable-tests -fall_extensions
+
+      - name: Test (all extensions)
+        run: cabal test all --enable-tests -fall_extensions
+
+      - name: Test (without xrender)
+        run: cabal test all --enable-tests -fall_extensions -f-with_xrender
