@@ -56,6 +56,17 @@ jobs:
           key: ${{ runner.os }}-ghc-${{ matrix.ghc }}-${{ hashFiles('cabal.project.freeze') }}
           restore-keys: ${{ runner.os }}-ghc-${{ matrix.ghc }}-
 
+      - name: Install hspec-discover
+        # The test suite's Spec.hs uses hspec-discover as a -pgmF preprocessor,
+        # but the .cabal (cabal-version >= 1.10) can't declare build-tool-depends,
+        # so cabal won't provision it. Build it with the matrix GHC and add it
+        # to PATH so the preprocessor can be found at test build time.
+        run: |
+          cabal install hspec-discover \
+            --install-method=copy --overwrite-policy=always \
+            --installdir="$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
       - name: Build dependencies
         run: cabal build all --only-dependencies --enable-tests -fall_extensions
 
