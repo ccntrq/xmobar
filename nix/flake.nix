@@ -32,15 +32,15 @@
       let
         pkgs = import nixpkgs { inherit system overlays; };
         dynamicLibraries = with pkgs; [
-          xorg.libX11
-          xorg.libXrandr
-          xorg.libXrender
-          xorg.libXScrnSaver
-          xorg.libXext
-          xorg.libXft
-          xorg.libXpm.out
-          xorg.libXrandr
-          xorg.libXrender
+          libX11
+          libXrandr
+          libXrender
+          libXScrnSaver
+          libXext
+          libXft
+          libXpm.out
+          libXrandr
+          libXrender
         ];
       in
       {
