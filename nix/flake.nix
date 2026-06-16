@@ -17,7 +17,7 @@
           overrides = prev.lib.composeExtensions (old.overrides or (_: _: { })) (
             hself: hsuper: {
               xmobar = prev.haskell.lib.compose.dontCheck (
-                hself.callCabal2nix "xmobar" (git-ignore-nix.lib.gitignoreSource ./.) { }
+                hself.callCabal2nix "xmobar" (git-ignore-nix.lib.gitignoreSource ../.) { }
               );
             }
           );
