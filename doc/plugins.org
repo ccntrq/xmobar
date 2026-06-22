@@ -306,8 +306,8 @@
                       "--", "-O", "<fc=green>On</fc> - ", "-i", "",
                       "-L", "-15", "-H", "-5",
                       "-l", "red", "-m", "blue", "-h", "green",
-                      "-a", "notify-once \"xmobar\" -u critical 'Battery running out!!'",
-                      "-A", "3"]
+                      "-a", "notify-once \"xmobar\" -u critical 'Battery running out!!' \"$XMOBAR_BATT_LEFT% Remains\"",
+                      "-A", "6"]
                      600
       #+end_src
 
@@ -317,6 +317,9 @@
       the generic nor the specific options have any effect on =<timeleft>=.
       We are also telling the monitor to execute the unix command
       =notify-once= when the percentage left in the battery reaches 6%.
+
+      =XMOBAR_BATT_LEFT= environment variable is made available to the program being called.
+      You can use it to make the alert message more informative. It is an integer between 0 and 100.
 
       =notify-once= is a bash wrapper script provided with the =xmobar= package.
       =xmobar= will run the notification command according to the refresh period,
