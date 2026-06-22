@@ -60,7 +60,7 @@ maybeAlert opts left =
     where
       mkShellCmd command = do
             selfEnv <- getEnvironment
-            pure (shell command) { env = Just $ [("XMOBAR_BATT_LEFT", show @Integer $ round $ 100 * left)] ++ selfEnv
+            pure (shell command) { env = Just $ [("XMOBAR_BATT_LEFT", show @Int $ round $ 100 * left)] ++ selfEnv
                                  }
       runCmd c = do
         (_,_,_,p) <- createProcess_ "maybeAlert" c
