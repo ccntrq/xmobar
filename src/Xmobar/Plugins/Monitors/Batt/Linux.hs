@@ -199,5 +199,5 @@ readBatteries opts bfs =
                  | time == 0 = Idle
                  | ac = Charging
                  | otherwise = Discharging
-       unless ac (maybeAlert opts left)
+       unless (racst == Charging || racst == Idle) $ maybeAlert opts left
        return $ if isNaN left then NA else Result left watts time racst
