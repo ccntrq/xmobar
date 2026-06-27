@@ -168,7 +168,7 @@ channel, ~#xmobar~, at [[ircs://irc.libera.chat][Libera]].
   the greater xmobar and Haskell communities.
 
   In particular, xmobar incorporates patches by Kostas Agnantis, Mohammed
-  Alshiekh, Alex Ameen, Axel Angel, Enrico Maria De Angelis, Dhananjay Balan,
+  Alshiekh, Ashesh Ambasta, Alex Ameen, Axel Angel, Enrico Maria De Angelis, Dhananjay Balan,
   Claudio Bley, Dragos Boca, Ben Boeckel, Ivan Brennan, Duncan Burke, Roman
   Cheplyaka, Patrick Chilton, Antoine Eiche, Nathaniel Wesley Filardo, Guy
   Gastineau, John Goerzen, Jonathan Grochowski, Patrick Günther, Reto
@@ -198,6 +198,6 @@ channel, ~#xmobar~, at [[ircs://irc.libera.chat][Libera]].
   This software is released under a BSD-style license. See [[https://codeberg.org/xmobar/xmobar/src/branch/master/license][license]] for more
   details.
 
-  Copyright © 2010-2025 Jose Antonio Ortega Ruiz
+  Copyright © 2010-2026 Jose Antonio Ortega Ruiz
 
   Copyright © 2007-2010 Andrea Rossato
