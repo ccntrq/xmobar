@@ -1,3 +1,7 @@
+## Version 0.51.1 (June, 2026)
+
+- Missing upper bounds for dependencies 
+
 ## Version 0.51 (June, 2026)
 
 - Improvements for `PacmanUpdates` (thanks, Enrico Maria and Alexander)
