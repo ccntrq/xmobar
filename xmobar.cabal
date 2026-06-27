@@ -30,7 +30,7 @@ extra-source-files: readme.org, changelog.md,
 
 source-repository head
   type:      git
-  location:  git://codeberg.org/xmobar/xmobar.git
+  location:  https://codeberg.org/xmobar/xmobar.git
   branch:    master
 
 flag with_xrender
