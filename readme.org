@@ -173,7 +173,7 @@ channel, ~#xmobar~, at [[ircs://irc.libera.chat][Libera]].
   Cheplyaka, Patrick Chilton, Antoine Eiche, Nathaniel Wesley Filardo, Guy
   Gastineau, John Goerzen, Jonathan Grochowski, Patrick Günther, Reto
   Hablützel, Corey Halpin, Juraj Hercek, Jaroslaw Jantura, Tomáš Janoušek, Ada
-  Joule, Spencer Janssen, Roman Joost, Pavel Kalugin, Jochen Keil, Sam Kirby,
+  Joule, Spencer Janssen, Léana 江, Roman Joost, Pavel Kalugin, Jochen Keil, Sam Kirby,
   Lennart Kolmodin, Krzysztof Kosciuszkiewicz, Dmitry Kurochkin, Todd Lunter,
   Vanessa McHale, Robert J. Macomber, Dmitry Malikov, David McLean, Ulrik de
   Muelenaere, Joan Milev, Marcin Mikołajczyk, Dino Morelli, Tony Morris, Eric
