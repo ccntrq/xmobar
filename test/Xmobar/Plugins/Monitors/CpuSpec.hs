@@ -14,19 +14,25 @@ main :: IO ()
 main = hspec spec
 
 withFc :: String -> String
-withFc s = "((<fc=(green|red))?" ++ s ++ "(<fc/>)?)"
+withFc s = "((<fc=(green|red)>)?" ++ s ++ "(</fc>)?)"
 
-fcDigits :: String -> String -> String
-fcDigits prefix suffix = prefix ++ withFc "([0-9][0-9]?|-0)" ++ suffix -- in CI computers, -0 is a value
+withFcDigits :: String -> String -> String
+withFcDigits prefix suffix = prefix ++ digits ++ suffix
+  where digits = withFc "([0-9][0-9]?|-0)" -- in CI computers, -0 is a value
 
 spec :: Spec
 spec =
   describe "CPU Spec" $ do
+    it "uses the correct regexps" $
+      do "Cpu: -0%" `shouldSatisfy` (=~ withFcDigits "Cpu: " "%")
+         "Cpu: 12" `shouldSatisfy` (=~ withFcDigits "Cpu: " "")
+         "Cpu: <fc=red>12</fc>" `shouldSatisfy` (=~ withFcDigits "Cpu: " "")
+         "Cpu: <fc=green>12</fc> -0" `shouldSatisfy` (=~ withFcDigits "Cpu: (" ")+")
     it "works with total template" $
       do let args = ["-L","3","-H","50","--normal","green","--high","red", "-t", "Cpu: <total>%"]
          cpuArgs <- getArguments args
          cpuValue <- runCpu cpuArgs
-         cpuValue `shouldSatisfy` (=~ (fcDigits "Cpu: " "%"))
+         cpuValue `shouldSatisfy` (=~ withFcDigits "Cpu: " "%")
     it "works with bar template" $
       do let args = ["-L","3","-H","50","--normal","green","--high","red", "-t", "Cpu: <total>% <bar>"]
          cpuArgs <- getArguments args
@@ -46,4 +52,5 @@ spec =
       do let args = ["-L","3","-H","50","--normal","green","--high","red", "-t", "Cpu: <user> <nice> <iowait>"]
          cpuArgs <- getArguments args
          cpuValue <- runCpu cpuArgs
-         cpuValue `shouldSatisfy` (=~ (fcDigits "Cpu:( " ")+"))
+         cpuValue `shouldSatisfy` (=~ withFcDigits "Cpu:( " ")+")
+
