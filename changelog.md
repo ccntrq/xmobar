@@ -1,4 +1,4 @@
-## Version 0.51 (unrelease)
+## Version 0.51 (June, 2026)
 
 - Improvements for `PacmanUpdates` (thanks, Enrico Maria and Alexander)
 - Fixes and improvements to `Accordion` (thanks, Enrico Maria)
