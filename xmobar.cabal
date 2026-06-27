@@ -387,6 +387,7 @@ test-suite XmobarTest
                  parsec-numbers,
                  process,
                  regex-compat,
+                 regex-tdfa,
                  stm,
                  temporary,
                  time,

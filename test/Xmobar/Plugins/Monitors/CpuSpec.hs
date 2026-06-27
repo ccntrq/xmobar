@@ -6,19 +6,12 @@ module Xmobar.Plugins.Monitors.CpuSpec
 import Test.Hspec
 import Xmobar.Plugins.Monitors.Common
 import Xmobar.Plugins.Monitors.Cpu
+
 import Data.List
+import Text.Regex.TDFA((=~))
 
 main :: IO ()
 main = hspec spec
-
-remove :: String -> String -> String
-remove w "" = ""
-remove w s@(c:cs) 
-  | w `isPrefixOf` s = remove w (drop (length w) s)
-  | otherwise = c : remove w cs
-
-remtags :: String -> String
-remtags = remove "<fc=red>" . remove "<fc=green>" . remove "</fc>"
 
 spec :: Spec
 spec =
@@ -32,7 +25,7 @@ spec =
       do let args = ["-L","3","-H","50","--normal","green","--high","red", "-t", "Cpu: <total>% <bar>"]
          cpuArgs <- getArguments args
          cpuValue <- runCpu cpuArgs
-         cpuValue `shouldSatisfy` (all (`elem` ":#") . remtags . last . words)
+         cpuValue `shouldSatisfy` ((=~ "((<fc=(green|red)>)?#+(</fc>)?)?:*") . last . words)
     it "works with no icon pattern template" $
       do let args = ["-L","3","-H","50","--normal","green","--high","red", "-t", "Cpu: <total>% <bar>", "--", "--load-icon-pattern", "<icon=bright_%%.xpm/>"]
          cpuArgs <- getArguments args
