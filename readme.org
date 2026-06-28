@@ -33,7 +33,7 @@ channel, ~#xmobar~, at [[ircs://irc.libera.chat][Libera]].
 
   - Starting with version 0.51, we introduced a new GHC support policy: xmobar
     officially supports only the GHC versions that upstream marks as /suitable
-    for use/ in the [[https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC-status][official GHC status overview]]. 
+    for use/ in the [[https://gitlab.haskell.org/ghc/ghc/-/wikis/GHC-status][official GHC status overview]].
     At the time of writing, this means GHC versions from 9.6 to 9.14.
 
   - Starting with version 0.45, we use cairo/pango as our drawing engine
@@ -192,6 +192,15 @@ channel, ~#xmobar~, at [[ircs://irc.libera.chat][Libera]].
   problems with xmobar.  He also thanks Claus Reinke for making him understand
   existential types (or at least for letting him think he grasps existential
   types...;-).
+
+* Contributing
+** Generative AI (LLMs)
+
+Use of generative AI (LLMs, diffusion models and similar technology) is not
+acceptable for contributions to or interactions with the xmobar project.
+
+This includes words, images and code, as well as bug reports, commit
+messages, email (mailing list or private) and IRC messages.
 
 * License
 
