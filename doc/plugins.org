@@ -1469,6 +1469,10 @@
 
   - Aliases to =alias' tuning=, being =tuning= of type =Tuning=, so one can use multiple such "accordions"
   - **Disclaimer**: This only works for Haskell =xmobar.hs=
+  - The final executable must be compiled with GHC's threaded runtime by
+    passing =-threaded=.  Without it, the blocking FIFO used for click events
+    would prevent the wrapped plugins from starting; =Accordion= instead
+    displays a warning and writes it to standard error.
   - =Tuning=: the "settings", for which a default value is provided,
     #+begin_src haskell
       defaultTuning = Tuning {
